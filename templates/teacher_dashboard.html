@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AttendAI · Faculty</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body class="app-body teacher-theme"><div class="app-layout">
+<aside class="sidebar"><a class="brand" href="#"><span class="brand-mark">A</span><span>Attend<span class="brand-light">AI</span></span></a><div class="side-label">FACULTY SPACE</div>
+<a class="nav-link active" href="#"><span>▦</span> Overview</a><a class="nav-link" href="#roster"><span>☷</span> Class roster</a><a class="nav-link" href="#mark"><span>✓</span> Mark attendance</a><a class="nav-link" href="#reports"><span>⌁</span> Reports</a>
+<div class="sidebar-bottom"><div class="help-card"><span>✦</span><b>Good teaching starts with insight.</b><p>Spot patterns early and support your class.</p></div><a class="nav-link logout" href="{{ url_for('logout') }}"><span>↪</span> Sign out</a></div></aside>
+<main class="main-content"><header class="topbar"><div><span class="eyebrow">FACULTY WORKSPACE</span><h2>Class overview</h2></div><div class="top-user"><div class="avatar teacher-avatar">MK</div><div><b>{{ user.name }}</b><small>Faculty · {{ user.subject }}</small></div><span class="online-dot"></span></div></header>
+<section class="welcome-row"><div><p class="eyebrow">YOUR TEACHING SPACE</p><h1>Good afternoon, {{ user.name.split(' ')[0] }} <span class="wave">✦</span></h1><p class="subtext">A quick look at your class attendance and student engagement.</p></div><div class="semester-pill">CSE · SEMESTER 5 <span>⌄</span></div></section>
+<section class="stats-grid teacher-stats">
+<div class="metric-card dark-card"><div class="metric-top"><span>Students enrolled</span><span class="metric-icon">♙</span></div><div class="metric-value">48</div><small class="metric-note">Across your assigned class</small></div>
+<div class="metric-card"><div class="metric-top"><span>Today's attendance</span><span class="metric-icon mint">✓</span></div><div class="metric-value">41<span class="metric-unit">/ 48</span></div><small class="metric-note">85.4% present today</small></div>
+<div class="metric-card"><div class="metric-top"><span>Below 75% threshold</span><span class="metric-icon amber">!</span></div><div class="metric-value">6</div><small class="metric-note">Students to follow up</small></div>
+<div class="metric-card"><div class="metric-top"><span>Classes conducted</span><span class="metric-icon violet">▤</span></div><div class="metric-value">36</div><small class="metric-note">Machine Learning · Semester 5</small></div></section>
+<section class="content-grid teacher-content">
+<div class="panel roster-panel" id="roster"><div class="panel-heading"><div><span class="eyebrow">STUDENT ENGAGEMENT</span><h3>Attendance watchlist</h3></div><input class="search-input" id="studentSearch" placeholder="Search student..."></div>
+<div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ATTENDED</th><th>ATTENDANCE</th><th>STATUS</th></tr></thead><tbody id="rosterBody">
+<tr><td><b>Aarav Sharma</b><small>24CSE1021</small></td><td>31 / 36</td><td>86.1%</td><td><span class="status good">On track</span></td></tr>
+<tr><td><b>Diya Mehta</b><small>24CSE1044</small></td><td>29 / 36</td><td>80.6%</td><td><span class="status good">On track</span></td></tr>
+<tr><td><b>Rohan Verma</b><small>24CSE1098</small></td><td>25 / 36</td><td>69.4%</td><td><span class="status risk">Below 75%</span></td></tr>
+<tr><td><b>Ananya Gill</b><small>24CSE1015</small></td><td>33 / 36</td><td>91.7%</td><td><span class="status good">On track</span></td></tr>
+<tr><td><b>Kabir Sethi</b><small>24CSE1062</small></td><td>26 / 36</td><td>72.2%</td><td><span class="status risk">Below 75%</span></td></tr>
+<tr><td><b>Mehak Arora</b><small>24CSE1039</small></td><td>28 / 36</td><td>77.8%</td><td><span class="status watch">Watch</span></td></tr>
+</tbody></table></div><p class="tiny-note">Sample roster for interface demonstration. Connect this table to your attendance database.</p></div>
+<div class="panel mark-panel" id="mark"><div class="panel-heading"><div><span class="eyebrow">QUICK ACTION</span><h3>Mark attendance</h3></div><span class="round-icon">✓</span></div>
+<form id="markForm"><label>Student roll number<input id="studentId" placeholder="e.g. 24CSE1021" required></label><label>Class status<select id="status"><option>Present</option><option>Absent</option></select></label><label>Subject<input value="Machine Learning" readonly></label><button class="btn-primary" type="submit">Save attendance <span>→</span></button><p class="tiny-note" id="markMessage">Demo action: this does not yet save to MySQL.</p></form></div></section>
+<section class="panel report-strip" id="reports"><div><span class="eyebrow">CLASS INSIGHT</span><h3>Most students are on track</h3><p>Use the watchlist to identify students who may need support before attendance becomes critical.</p></div><div class="report-number"><b>87.5%</b><small>Class average attendance · demo</small></div></section>
+<footer class="app-footer">AttendAI <span>·</span> Faculty analytics <span class="demo-label">DEMO DATA</span></footer>
+</main></div><script src="{{ url_for('static', filename='js/teacher.js') }}"></script></body></html>

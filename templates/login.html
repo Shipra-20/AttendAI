@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AttendAI · Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+  <div class="login-orb orb-one"></div><div class="login-orb orb-two"></div>
+  <main class="login-shell">
+    <section class="login-art">
+      <div class="brand"><span class="brand-mark">A</span><span>Attend<span class="brand-light">AI</span></span></div>
+      <div class="art-copy">
+        <span class="eyebrow">SMART ATTENDANCE · CLEARER INSIGHTS</span>
+        <h1>Show up.<br><em>Stay ahead.</em></h1>
+        <p>Understand attendance patterns, plan your classes, and make every lecture count.</p>
+      </div>
+      <div class="art-stat"><div class="stat-ring"><span>75<small>%</small></span></div><div><b>Your goal, in focus.</b><small>Track progress towards your attendance target.</small></div></div>
+      <div class="art-dots"></div>
+    </section>
+    <section class="login-panel">
+      <div class="mobile-brand brand"><span class="brand-mark">A</span><span>Attend<span class="brand-light">AI</span></span></div>
+      <div class="form-heading"><span class="eyebrow">WELCOME BACK</span><h2>Sign in to your space</h2><p>Choose your account type and continue.</p></div>
+      <div class="role-switch">
+        <button type="button" class="role-option active" data-role="student">Student</button>
+        <button type="button" class="role-option" data-role="teacher">Teacher</button>
+      </div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+      {% endwith %}
+      <form method="POST" action="{{ url_for('login') }}" class="login-form">
+        <label>Email address</label><div class="input-wrap"><span>✉</span><input type="email" name="email" id="email" placeholder="you@college.edu" required></div>
+        <label>Password</label><div class="input-wrap"><span>⌑</span><input type="password" name="password" id="password" placeholder="Enter your password" required><button type="button" class="show-pass" id="showPass">Show</button></div>
+        <div class="form-meta"><label class="remember"><input type="checkbox"> <span>Remember me</span></label><span class="muted">Demo environment</span></div>
+        <button class="btn-primary sign-in" type="submit">Sign in <span>→</span></button>
+      </form>
+      <div class="demo-box"><b>Try the demo</b><div><span>Student</span><code>student@demo.com / student123</code></div><div><span>Teacher</span><code>teacher@demo.com / teacher123</code></div><button type="button" id="fillDemo">Fill <span id="demoRole">student</span> credentials</button></div>
+      <p class="login-foot">By continuing, you agree to your institution's usage policy.</p>
+    </section>
+  </main>
+  <script>
+    const roleButtons = document.querySelectorAll('.role-option');
+    let selectedRole = 'student';
+    function chooseRole(role) {
+      selectedRole = role;
+      roleButtons.forEach(b => b.classList.toggle('active', b.dataset.role === role));
+      document.getElementById('demoRole').textContent = role;
+    }
+    roleButtons.forEach(b => b.addEventListener('click', () => chooseRole(b.dataset.role)));
+    document.getElementById('fillDemo').addEventListener('click', () => {
+      document.getElementById('email').value = selectedRole === 'student' ? 'student@demo.com' : 'teacher@demo.com';
+      document.getElementById('password').value = selectedRole === 'student' ? 'student123' : 'teacher123';
+    });
+    document.getElementById('showPass').addEventListener('click', e => {
+      const p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password';
+      e.target.textContent = p.type === 'password' ? 'Show' : 'Hide';
+    });
+  </script>
+</body></html>

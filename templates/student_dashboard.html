@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AttendAI · Student</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body class="app-body">
+<div class="app-layout">
+<aside class="sidebar"><a class="brand" href="#"><span class="brand-mark">A</span><span>Attend<span class="brand-light">AI</span></span></a>
+<div class="side-label">WORKSPACE</div><a class="nav-link active" href="#"><span>▦</span> Overview</a><a class="nav-link" href="#attendance"><span>◷</span> My attendance</a><a class="nav-link" href="#calculator"><span>⌗</span> Attendance planner</a><a class="nav-link" href="#insights"><span>⌁</span> Insights</a>
+<div class="sidebar-bottom"><div class="help-card"><span>✦</span><b>Small steps add up.</b><p>Keep your attendance goal in sight.</p></div><a class="nav-link logout" href="{{ url_for('logout') }}"><span>↪</span> Sign out</a></div></aside>
+<main class="main-content">
+<header class="topbar"><div><span class="eyebrow">STUDENT WORKSPACE</span><h2>Overview</h2></div><div class="top-user"><div class="avatar">AS</div><div><b>{{ user.name }}</b><small>{{ user.roll }}</small></div><span class="online-dot"></span></div></header>
+<section class="welcome-row"><div><p class="eyebrow">THURSDAY, YOUR PROGRESS AT A GLANCE</p><h1>Good afternoon, {{ user.name.split(' ')[0] }} <span class="wave">✦</span></h1><p class="subtext">Here's how you're doing this semester. Keep your momentum going.</p></div><div class="semester-pill">2026 · SEMESTER 5 <span>⌄</span></div></section>
+<section class="stats-grid">
+<div class="metric-card dark-card"><div class="metric-top"><span>Overall attendance</span><span class="metric-icon">◉</span></div><div class="metric-value">82.4<span>%</span></div><div class="progress-track"><i style="width:82.4%"></i></div><small class="metric-note"><b>+2.4%</b> above the 80% goal</small></div>
+<div class="metric-card"><div class="metric-top"><span>Classes attended</span><span class="metric-icon mint">✓</span></div><div class="metric-value">103<span class="metric-unit">/ 125</span></div><small class="metric-note">22 classes missed so far</small></div>
+<div class="metric-card"><div class="metric-top"><span>Subjects on track</span><span class="metric-icon violet">▤</span></div><div class="metric-value">4<span class="metric-unit">/ 5</span></div><small class="metric-note">One subject needs attention</small></div>
+<div class="metric-card"><div class="metric-top"><span>Current streak</span><span class="metric-icon amber">✦</span></div><div class="metric-value">6<span class="metric-unit"> days</span></div><small class="metric-note">Your best this semester: 9 days</small></div>
+</section>
+<section class="content-grid" id="attendance">
+<div class="panel attendance-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR ROUTINE</span><h3>Attendance by subject</h3></div><button class="text-button">This semester⌄</button></div>
+<div class="subject-row"><div class="subject-icon blue">ML</div><div class="subject-info"><b>Machine Learning</b><small>31 of 36 classes</small></div><div class="subject-progress"><div class="progress-track"><i style="width:86.1%"></i></div></div><strong>86.1%</strong></div>
+<div class="subject-row"><div class="subject-icon peach">AD</div><div class="subject-info"><b>Algorithm Design</b><small>24 of 30 classes</small></div><div class="subject-progress"><div class="progress-track"><i style="width:80%"></i></div></div><strong>80.0%</strong></div>
+<div class="subject-row"><div class="subject-icon lilac">DB</div><div class="subject-info"><b>Database Systems</b><small>18 of 25 classes</small></div><div class="subject-progress"><div class="progress-track warning"><i style="width:72%"></i></div></div><strong class="warning-text">72.0%</strong></div>
+<div class="subject-row"><div class="subject-icon green">OS</div><div class="subject-info"><b>Operating Systems</b><small>16 of 18 classes</small></div><div class="subject-progress"><div class="progress-track"><i style="width:88.9%"></i></div></div><strong>88.9%</strong></div>
+<div class="subject-row"><div class="subject-icon yellow">CN</div><div class="subject-info"><b>Computer Networks</b><small>14 of 16 classes</small></div><div class="subject-progress"><div class="progress-track"><i style="width:87.5%"></i></div></div><strong>87.5%</strong></div>
+</div>
+<div class="panel trend-panel" id="insights"><div class="panel-heading"><div><span class="eyebrow">CONSISTENCY</span><h3>Attendance trend</h3></div><span class="chart-tag">Last 6 weeks</span></div><div class="chart-wrap"><canvas id="trendChart"></canvas></div><div class="chart-legend"><span><i></i> Attendance</span><small>Illustrative demo data</small></div></div>
+</section>
+<section class="content-grid lower-grid">
+<div class="panel planner-panel" id="calculator"><div class="panel-heading"><div><span class="eyebrow">PLAN AHEAD</span><h3>Attendance planner</h3></div><span class="round-icon">⌗</span></div>
+<div class="planner-fields"><label>Total classes so far<input type="number" id="total" value="125" min="1"></label><label>Classes attended<input type="number" id="attended" value="103" min="0"></label><label>Target attendance (%)<input type="number" id="target" value="80" min="1" max="100"></label></div>
+<div class="planner-result"><div><small>Current attendance</small><b id="currentResult">82.40%</b></div><div><small>Classes to attend to reach target</small><b id="neededResult">0</b></div></div><button class="btn-primary" id="calculateBtn">Update plan <span>→</span></button><p class="tiny-note" id="plannerMessage">You are currently above your target. These are planning calculations, not an ML prediction.</p>
+</div>
+<div class="panel next-panel"><div class="panel-heading"><div><span class="eyebrow">UP NEXT</span><h3>Upcoming classes</h3></div><span class="chart-tag">Today</span></div>
+<div class="schedule-item"><div class="schedule-time">10:00<small>AM</small></div><div class="schedule-line blue-line"></div><div><b>Machine Learning</b><small>Room C-204 · Dr. Meera</small></div><span class="schedule-status">Completed</span></div>
+<div class="schedule-item"><div class="schedule-time">12:00<small>PM</small></div><div class="schedule-line violet-line"></div><div><b>Database Systems</b><small>Lab 3 · Prof. Khanna</small></div><span class="schedule-status upcoming">Upcoming</span></div>
+<div class="schedule-item"><div class="schedule-time">02:00<small>PM</small></div><div class="schedule-line mint-line"></div><div><b>Algorithm Design</b><small>Room A-105 · Dr. Singh</small></div><span class="schedule-status upcoming">Upcoming</span></div></div>
+</section><footer class="app-footer">AttendAI <span>·</span> Attendance insights made simple <span class="demo-label">DEMO DATA</span></footer>
+</main></div>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script></body></html>
