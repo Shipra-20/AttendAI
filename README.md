@@ -1,81 +1,227 @@
-# Student Attendance Prediction System
+
+# AttendAI – Student Attendance Management and Prediction System
+
+AttendAI is a web-based Student Attendance Management and Prediction System developed using React, Flask, MySQL, and Machine Learning. It helps students monitor their attendance, allows teachers to manage attendance records, and provides administrators with tools to manage students and subjects.
+
+The system uses Linear Regression to analyze attendance trends and help students understand their future attendance possibilities.
 
 ## Features
-- Teacher login
-- Student login
-- Teacher can add students
-- Teacher can add subjects
-- Teacher can enroll students automatically while marking attendance
-- Teacher can mark attendance for multiple students for a date
-- Student can see subject-wise attendance
-- Student can see attendance history
-- Student can predict attendance if the next lecture is attended or missed
-- Linear Regression prediction using scikit-learn
-- Attendance trend graph using Matplotlib
 
-## Project structure
+### 1. Student Dashboard
+- Student login and registration.
+- OTP-based attendance verification.
+- Current attendance percentage.
+- Subject-wise attendance summary.
+- Attendance risk status.
+- Future Attendance Calculator to calculate projected attendance.
+- Linear Regression graph to visualize attendance trends.
+- Subject-wise attendance history.
 
-student-attendance-prediction/
-  backend/
-    app.py
-    requirements.txt
-  frontend/
-    package.json
-    index.html
-    src/
-      main.jsx
-      style.css
+### 2. Teacher Dashboard
+- Teacher login and registration.
+- View total number of students.
+- View the number of students at risk in a selected subject.
+- Select subjects and manage attendance.
+- Mark attendance manually.
+- Start and manage OTP-based attendance sessions.
+- Monitor attendance records.
 
-## Run backend
+### 3. Admin Dashboard
+- Separate admin login.
+- View total registered students.
+- View total available subjects.
+- Add new students.
+- Add new subjects.
+- Manage student and subject information.
 
+## Technology Stack
+
+**Frontend**
+- React.js
+- JavaScript
+- HTML
+- CSS
+- Axios
+
+**Backend**
+- Python
+- Flask
+- Flask REST API
+- JWT Authentication
+
+**Database**
+- MySQL
+
+**Machine Learning and Visualization**
+- Scikit-learn
+- Linear Regression
+- Matplotlib
+- Pandas
+- NumPy
+
+## Project Structure
+
+```text
+AttendAI/
+│
+├── frontend/
+│   └── src/
+│       ├── main.jsx
+│       └── style.css
+│
+├── backend/
+│   ├── app.py
+│   ├── routes/
+│   ├── models/
+│   └── requirements.txt
+│
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd AttendAI
+```
+
+### 2. Backend Setup
+
+Navigate to the backend folder:
+
+```bash
 cd backend
+```
+
+Create a virtual environment:
+
+```bash
 python -m venv venv
+```
 
-Windows:
+Activate the virtual environment:
+
+**Windows:**
+```bash
 venv\Scripts\activate
+```
 
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+### 3. MySQL Database Setup
+
+Open MySQL Workbench and create the database:
+
+```sql
+CREATE DATABASE student_attendance;
+```
+
+Configure the database connection details in the backend configuration.
+
+Run the backend:
+
+```bash
 python app.py
+```
 
-Backend runs at http://localhost:5000
+The Flask backend will run at:
 
-## Run frontend
+```text
+http://localhost:5000
+```
 
+### 4. Frontend Setup
+
+Open another terminal and navigate to the frontend folder:
+
+```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the React application:
+
+```bash
 npm run dev
+```
 
-Open the Vite URL shown in terminal (normally http://localhost:5173).
+The frontend will run at the local development URL displayed in the terminal.
 
-## Demo accounts
+## Admin Account Setup
 
-Teacher:
-teacher@example.com
-teacher123
+An admin account can be created directly in the MySQL database.
 
-Student:
-student@example.com
-student123
+The admin role should be assigned through the database rather than public registration.
 
-## Prediction logic
+Example:
 
-If current attendance is P present out of T lectures:
+```sql
+UPDATE user
+SET role = 'admin'
+WHERE email = 'admin@example.com';
+```
 
-If next lecture is attended:
-(P + 1) / (T + 1) * 100
+Public registration supports only Student and Teacher roles.
 
-If next lecture is missed:
-P / (T + 1) * 100
+## Machine Learning – Linear Regression
 
-Linear Regression is additionally trained on the student's attendance-percentage trend and its next-lecture estimate is returned. The exact what-if percentage is shown as the primary result because it is mathematically exact for one known next lecture.
+AttendAI uses Linear Regression to analyze historical attendance percentages and identify attendance trends.
 
-## Important
+The regression graph displays:
+- Actual attendance trend.
+- Linear Regression trend line.
+- Predicted future attendance.
+- 75% attendance requirement.
+- Calculator-based projected attendance.
 
-This is an evaluation-ready base project. For production, add:
-- refresh tokens
-- stronger role/permission management
-- teacher-to-subject ownership
-- input validation
-- database migrations
-- QR attendance
-- deployment environment variables
+The Future Attendance Calculator also calculates the expected attendance percentage based on the number of upcoming lectures a student plans to attend or miss.
+
+## OTP-Based Attendance
+
+The system provides OTP-based attendance verification.
+
+- Teachers can start an attendance session.
+- A time-based OTP is generated.
+- Students enter the OTP to mark their attendance.
+- OTP validity is limited to a defined time period.
+- Attendance records are stored in the MySQL database.
+
+## Authentication and Security
+
+- Role-based authentication for Admin, Teacher, and Student.
+- JWT-based authentication.
+- Password hashing.
+- Protected dashboard access.
+- Admin-only student and subject management.
+
+## Future Enhancements
+
+- Attendance notifications.
+- Advanced machine learning models.
+- Automated attendance reports.
+- Improved analytics and visualizations.
+- Mobile-friendly interface.
+
+## Contributors
+
+This project was developed as a group academic project.
+
+1. Shipra Arora
+2. Shubhi Govil
+3. Swastik Jindal
+4. Tanish Madaan
+
+## Project Objective
+
+The main objective of AttendAI is to simplify attendance management, improve transparency, and help students maintain the required attendance percentage through data analysis and machine learning-based predictions.
